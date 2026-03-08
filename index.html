@@ -1,0 +1,1604 @@
+<!DOCTYPE html>
+<html class="dark" lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Lexington &amp; Co. | Premium Law Firm</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400&family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
+<style>
+  :root {
+    --gold: #d4af35;
+    --gold-light: #e8c84a;
+    --gold-dim: rgba(212,175,53,0.15);
+    --dark: #0f0e0b;
+    --dark-2: #171612;
+    --dark-3: #1f1d18;
+    --dark-4: #2a2820;
+    --light: #f8f7f2;
+    --light-2: #eeeae0;
+    --text-muted: #888070;
+    --text-dim: #5a5448;
+  }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    background: var(--dark-2);
+    color: var(--light);
+    font-family: 'Outfit', sans-serif;
+    font-weight: 300;
+    line-height: 1.7;
+    overflow-x: hidden;
+  }
+  h1,h2,h3,h4,h5 { font-family: 'Cormorant Garamond', serif; font-weight: 600; line-height: 1.2; }
+  a { text-decoration: none; color: inherit; }
+  img { display: block; width: 100%; object-fit: cover; }
+
+  /* ── SCROLLBAR ── */
+  ::-webkit-scrollbar { width: 4px; }
+  ::-webkit-scrollbar-track { background: var(--dark); }
+  ::-webkit-scrollbar-thumb { background: var(--gold); border-radius: 2px; }
+
+  /* ── UTILITY ── */
+  .gold { color: var(--gold); }
+  .section-label {
+    font-family: 'Outfit', sans-serif;
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--gold);
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 1rem;
+  }
+  .section-label::after { content: ''; flex: 0 0 40px; height: 1px; background: var(--gold); }
+  .container { max-width: 1280px; margin: 0 auto; padding: 0 24px; }
+  .btn-gold {
+    background: var(--gold);
+    color: var(--dark);
+    padding: 14px 32px;
+    font-family: 'Outfit', sans-serif;
+    font-weight: 700;
+    font-size: 0.8rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    border: none;
+    cursor: pointer;
+    transition: all 0.3s;
+    display: inline-block;
+  }
+  .btn-gold:hover { background: var(--gold-light); transform: translateY(-2px); box-shadow: 0 8px 30px rgba(212,175,53,0.3); }
+  .btn-outline {
+    background: transparent;
+    color: var(--light);
+    padding: 13px 32px;
+    font-family: 'Outfit', sans-serif;
+    font-weight: 600;
+    font-size: 0.8rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    border: 1px solid rgba(248,247,242,0.3);
+    cursor: pointer;
+    transition: all 0.3s;
+    display: inline-block;
+  }
+  .btn-outline:hover { border-color: var(--gold); color: var(--gold); }
+
+  /* ═══════════════════════════════════
+     NAVBAR
+  ═══════════════════════════════════ */
+  #navbar {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 1000;
+    transition: all 0.4s;
+  }
+  #navbar.scrolled {
+    background: rgba(15,14,11,0.95);
+    backdrop-filter: blur(20px);
+    border-bottom: 1px solid rgba(212,175,53,0.15);
+    box-shadow: 0 4px 40px rgba(0,0,0,0.4);
+  }
+  .nav-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 80px;
+    gap: 16px;
+  }
+  .nav-logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-shrink: 0;
+  }
+  .nav-logo .logo-icon {
+    font-size: 28px;
+    color: var(--gold);
+  }
+  .nav-logo .logo-text {
+    font-family: 'Outfit', sans-serif;
+    font-weight: 800;
+    font-size: 1.1rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+  .nav-links {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    list-style: none;
+  }
+  .nav-links a {
+    font-size: 0.78rem;
+    font-weight: 500;
+    letter-spacing: 0.05em;
+    padding: 8px 12px;
+    color: rgba(248,247,242,0.8);
+    transition: color 0.2s;
+    white-space: nowrap;
+  }
+  .nav-links a:hover { color: var(--gold); }
+  .nav-links a.active { color: var(--gold); }
+  .nav-book {
+    flex-shrink: 0;
+    font-size: 0.75rem;
+    padding: 10px 22px;
+  }
+  /* Hamburger */
+  #ham-btn {
+    display: none;
+    flex-direction: column;
+    justify-content: center;
+    gap: 5px;
+    width: 36px;
+    height: 36px;
+    cursor: pointer;
+    background: none;
+    border: none;
+    padding: 0;
+  }
+  #ham-btn span {
+    display: block;
+    width: 100%;
+    height: 2px;
+    background: var(--light);
+    transition: all 0.3s;
+    transform-origin: center;
+  }
+  #ham-btn.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+  #ham-btn.open span:nth-child(2) { opacity: 0; }
+  #ham-btn.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+  /* Mobile menu */
+  #mobile-menu {
+    display: none;
+    position: fixed;
+    top: 80px; left: 0; right: 0; bottom: 0;
+    background: rgba(10,9,7,0.98);
+    backdrop-filter: blur(20px);
+    z-index: 999;
+    padding: 40px 24px;
+    flex-direction: column;
+    gap: 8px;
+    overflow-y: auto;
+  }
+  #mobile-menu.open { display: flex; }
+  #mobile-menu a {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 2rem;
+    font-weight: 500;
+    color: var(--light);
+    padding: 12px 0;
+    border-bottom: 1px solid rgba(212,175,53,0.1);
+    transition: color 0.2s, padding-left 0.2s;
+  }
+  #mobile-menu a:hover { color: var(--gold); padding-left: 12px; }
+  #mobile-menu .mob-book { margin-top: 24px; }
+  @media (max-width: 1100px) {
+    .nav-links { display: none; }
+    #ham-btn { display: flex; }
+    .nav-book { display: none; }
+  }
+
+  /* ═══════════════════════════════════
+     HERO
+  ═══════════════════════════════════ */
+  #home {
+    position: relative;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    overflow: hidden;
+  }
+  .hero-slides { position: absolute; inset: 0; }
+  .hero-slide {
+    position: absolute; inset: 0;
+    background-size: cover;
+    background-position: center;
+    opacity: 0;
+    transition: opacity 1.2s ease;
+  }
+  .hero-slide.active { opacity: 1; }
+  .hero-overlay { position: absolute; inset: 0; background: linear-gradient(135deg, rgba(10,9,7,0.85) 0%, rgba(15,14,11,0.6) 60%, rgba(10,9,7,0.8) 100%); }
+  .hero-content {
+    position: relative;
+    z-index: 2;
+    max-width: 760px;
+    animation: heroIn 1.2s ease both;
+  }
+  @keyframes heroIn { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: none; } }
+  .hero-overline {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.35em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 1.5rem;
+  }
+  .hero-overline::before { content: ''; width: 50px; height: 1px; background: var(--gold); }
+  .hero-h1 {
+    font-size: clamp(3.5rem, 8vw, 7rem);
+    font-weight: 300;
+    line-height: 1.0;
+    margin-bottom: 1.5rem;
+    color: var(--light);
+  }
+  .hero-h1 em { font-style: italic; color: var(--gold); }
+  .hero-sub {
+    font-size: 1.05rem;
+    color: rgba(248,247,242,0.65);
+    margin-bottom: 2.5rem;
+    max-width: 520px;
+    font-weight: 300;
+  }
+  .hero-actions { display: flex; gap: 16px; flex-wrap: wrap; }
+  /* Carousel indicators */
+  .hero-indicators {
+    position: absolute;
+    bottom: 40px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    gap: 10px;
+    z-index: 3;
+  }
+  .hero-dot {
+    width: 40px; height: 3px;
+    background: rgba(248,247,242,0.3);
+    cursor: pointer;
+    transition: background 0.3s, width 0.3s;
+  }
+  .hero-dot.active { background: var(--gold); width: 60px; }
+  /* Scroll hint */
+  .scroll-hint {
+    position: absolute;
+    bottom: 40px;
+    right: 40px;
+    z-index: 3;
+    writing-mode: vertical-rl;
+    font-size: 0.65rem;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .scroll-hint::after { content: ''; width: 1px; height: 60px; background: var(--gold); animation: scrollPulse 2s ease infinite; }
+  @keyframes scrollPulse { 0%,100%{opacity:0.3;transform:scaleY(1)} 50%{opacity:1;transform:scaleY(1.2)} }
+
+  /* ═══════════════════════════════════
+     STAT BAR
+  ═══════════════════════════════════ */
+  .stat-bar {
+    background: var(--gold);
+    padding: 0;
+  }
+  .stat-bar-inner {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+  }
+  .stat-item {
+    padding: 28px 24px;
+    text-align: center;
+    border-right: 1px solid rgba(15,14,11,0.15);
+  }
+  .stat-item:last-child { border-right: none; }
+  .stat-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 2.8rem;
+    font-weight: 700;
+    color: var(--dark);
+    line-height: 1;
+    display: block;
+  }
+  .stat-lbl {
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: rgba(15,14,11,0.65);
+    margin-top: 4px;
+  }
+  @media (max-width: 640px) {
+    .stat-bar-inner { grid-template-columns: repeat(2, 1fr); }
+    .stat-item:nth-child(2) { border-right: none; }
+    .stat-item { border-bottom: 1px solid rgba(15,14,11,0.15); }
+  }
+
+  /* ═══════════════════════════════════
+     ABOUT
+  ═══════════════════════════════════ */
+  #about { padding: 120px 0; background: var(--dark-2); }
+  .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center; }
+  .about-img-wrap { position: relative; }
+  .about-img-frame {
+    aspect-ratio: 4/5;
+    overflow: hidden;
+  }
+  .about-img-frame img { height: 100%; transition: transform 0.8s ease; }
+  .about-img-frame:hover img { transform: scale(1.04); }
+  .about-badge {
+    position: absolute;
+    bottom: -24px;
+    right: -24px;
+    background: var(--gold);
+    padding: 28px 32px;
+    text-align: center;
+  }
+  .about-badge-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 3rem;
+    font-weight: 700;
+    color: var(--dark);
+    line-height: 1;
+  }
+  .about-badge-lbl { font-size: 0.7rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em; color: var(--dark); margin-top: 4px; }
+  .about-h2 { font-size: clamp(2.2rem, 4vw, 3.5rem); margin-bottom: 1.5rem; color: var(--light); }
+  .about-text { color: var(--text-muted); font-size: 1rem; margin-bottom: 1rem; }
+  .about-vals { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin: 2rem 0; }
+  .about-val {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+  }
+  .about-val span.dot { width: 6px; height: 6px; background: var(--gold); flex-shrink: 0; }
+  .about-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--gold);
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    transition: gap 0.2s;
+  }
+  .about-link:hover { gap: 16px; }
+  @media (max-width: 900px) {
+    .about-grid { grid-template-columns: 1fr; gap: 60px; }
+    .about-badge { right: 0; }
+  }
+
+  /* ═══════════════════════════════════
+     PRACTICE AREAS
+  ═══════════════════════════════════ */
+  #cases { padding: 120px 0; background: var(--dark-3); }
+  .cases-head { display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 60px; gap: 24px; flex-wrap: wrap; }
+  .cases-h2 { font-size: clamp(2rem, 4vw, 3rem); max-width: 480px; }
+  .cases-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px; }
+  .case-card {
+    background: var(--dark-2);
+    padding: 48px 36px;
+    position: relative;
+    overflow: hidden;
+    transition: background 0.3s;
+    cursor: default;
+  }
+  .case-card::before {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 0;
+    width: 100%; height: 3px;
+    background: var(--gold);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.4s ease;
+  }
+  .case-card:hover { background: var(--dark-4); }
+  .case-card:hover::before { transform: scaleX(1); }
+  .case-icon {
+    font-size: 2.5rem;
+    color: var(--gold);
+    margin-bottom: 24px;
+    display: block;
+    transition: transform 0.3s;
+  }
+  .case-card:hover .case-icon { transform: scale(1.1); }
+  .case-h3 { font-size: 1.5rem; margin-bottom: 12px; }
+  .case-p { color: var(--text-muted); font-size: 0.9rem; line-height: 1.7; }
+  .case-num {
+    position: absolute;
+    top: 24px; right: 24px;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 4rem;
+    font-weight: 700;
+    color: rgba(212,175,53,0.06);
+    line-height: 1;
+    pointer-events: none;
+  }
+  @media (max-width: 900px) { .cases-grid { grid-template-columns: repeat(2, 1fr); } }
+  @media (max-width: 560px) { .cases-grid { grid-template-columns: 1fr; } }
+
+  /* ═══════════════════════════════════
+     LAWYERS
+  ═══════════════════════════════════ */
+  #lawyers { padding: 120px 0; background: var(--dark-2); }
+  .lawyers-head { text-align: center; margin-bottom: 70px; }
+  .lawyers-h2 { font-size: clamp(2rem, 4vw, 3rem); margin-top: 12px; }
+  .lawyers-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px; }
+  .lawyer-card { position: relative; overflow: hidden; background: var(--dark-3); }
+  .lawyer-img {
+    aspect-ratio: 3/4;
+    overflow: hidden;
+    position: relative;
+  }
+  .lawyer-img img { height: 100%; transition: transform 0.6s ease; }
+  .lawyer-card:hover .lawyer-img img { transform: scale(1.06); }
+  .lawyer-overlay {
+    position: absolute; inset: 0;
+    background: linear-gradient(to top, rgba(10,9,7,0.9) 0%, transparent 60%);
+    opacity: 0;
+    transition: opacity 0.4s;
+    display: flex;
+    align-items: flex-end;
+    padding: 28px;
+  }
+  .lawyer-card:hover .lawyer-overlay { opacity: 1; }
+  .lawyer-overlay-email {
+    font-size: 0.78rem;
+    color: var(--gold);
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .lawyer-info { padding: 24px 24px 28px; }
+  .lawyer-spec {
+    font-size: 0.68rem;
+    font-weight: 700;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 6px;
+  }
+  .lawyer-name { font-size: 1.4rem; margin-bottom: 4px; }
+  .lawyer-qual { font-size: 0.82rem; color: var(--text-muted); }
+  .lawyer-meta {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-top: 14px;
+    padding-top: 14px;
+    border-top: 1px solid rgba(212,175,53,0.1);
+    font-size: 0.78rem;
+    color: var(--text-muted);
+  }
+  .lawyer-meta span { display: flex; align-items: center; gap: 6px; }
+  .lawyer-meta .material-symbols-outlined { font-size: 14px; color: var(--gold); }
+  @media (max-width: 960px) { .lawyers-grid { grid-template-columns: repeat(2, 1fr); } }
+  @media (max-width: 560px) { .lawyers-grid { grid-template-columns: 1fr; } }
+
+  /* ═══════════════════════════════════
+     ACHIEVEMENTS
+  ═══════════════════════════════════ */
+  #achievements {
+    padding: 120px 0;
+    background: var(--dark);
+    position: relative;
+    overflow: hidden;
+  }
+  #achievements::before {
+    content: '';
+    position: absolute;
+    top: -200px; right: -200px;
+    width: 600px; height: 600px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(212,175,53,0.06) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .ach-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center; }
+  .ach-left .section-label { margin-bottom: 1rem; }
+  .ach-h2 { font-size: clamp(2.2rem, 4vw, 3.5rem); margin-bottom: 1.5rem; }
+  .ach-text { color: var(--text-muted); margin-bottom: 2.5rem; }
+  .ach-awards { display: flex; flex-direction: column; gap: 16px; }
+  .ach-award {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 16px 20px;
+    background: var(--dark-2);
+    border-left: 3px solid var(--gold);
+    font-size: 0.88rem;
+  }
+  .ach-award .material-symbols-outlined { color: var(--gold); font-size: 22px; flex-shrink: 0; }
+  .ach-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .ach-stat {
+    background: var(--dark-2);
+    padding: 36px 28px;
+    position: relative;
+    overflow: hidden;
+    border: 1px solid rgba(212,175,53,0.08);
+    text-align: center;
+  }
+  .ach-stat-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 4rem;
+    font-weight: 700;
+    color: var(--gold);
+    line-height: 1;
+    display: block;
+  }
+  .ach-stat-lbl { font-size: 0.75rem; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--text-muted); margin-top: 8px; }
+  @media (max-width: 900px) { .ach-grid { grid-template-columns: 1fr; gap: 60px; } }
+
+  /* ═══════════════════════════════════
+     TESTIMONIALS
+  ═══════════════════════════════════ */
+  #testimonials { padding: 120px 0; background: var(--dark-3); }
+  .test-head { text-align: center; margin-bottom: 70px; }
+  .test-quote-icon { font-size: 5rem; color: rgba(212,175,53,0.15); display: block; margin-bottom: 8px; font-family: Georgia, serif; line-height: 1; }
+  .test-h2 { font-size: clamp(2rem, 3.5vw, 3rem); }
+  .test-slider { position: relative; overflow: hidden; }
+  .test-slides { display: flex; transition: transform 0.6s cubic-bezier(.25,.46,.45,.94); }
+  .test-slide {
+    flex: 0 0 100%;
+    padding: 0 60px;
+    text-align: center;
+  }
+  .test-text {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(1.3rem, 2.5vw, 1.8rem);
+    font-style: italic;
+    font-weight: 300;
+    line-height: 1.6;
+    color: var(--light);
+    margin-bottom: 40px;
+    max-width: 800px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+  .test-author { display: flex; align-items: center; justify-content: center; gap: 16px; }
+  .test-avatar { width: 64px; height: 64px; border-radius: 50%; overflow: hidden; border: 2px solid var(--gold); flex-shrink: 0; }
+  .test-avatar img { height: 100%; }
+  .test-name { font-weight: 700; font-size: 1rem; }
+  .test-role { font-size: 0.8rem; color: var(--gold); }
+  .test-controls { display: flex; justify-content: center; gap: 12px; margin-top: 48px; }
+  .test-btn {
+    width: 48px; height: 48px;
+    border: 1px solid rgba(212,175,53,0.3);
+    background: none;
+    color: var(--light);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.3s;
+  }
+  .test-btn:hover { background: var(--gold); color: var(--dark); border-color: var(--gold); }
+  @media (max-width: 640px) { .test-slide { padding: 0 16px; } }
+
+  /* ═══════════════════════════════════
+     CAREERS
+  ═══════════════════════════════════ */
+  #careers { padding: 120px 0; background: var(--dark-2); }
+  .careers-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; }
+  .careers-h2 { font-size: clamp(2rem, 4vw, 3rem); margin-top: 12px; margin-bottom: 1.5rem; }
+  .careers-text { color: var(--text-muted); margin-bottom: 2rem; }
+  .job-list { display: flex; flex-direction: column; gap: 12px; margin-bottom: 2rem; }
+  .job-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 18px 20px;
+    background: var(--dark-3);
+    border: 1px solid rgba(212,175,53,0.08);
+    transition: border-color 0.3s;
+  }
+  .job-item:hover { border-color: var(--gold); }
+  .job-title { font-weight: 600; font-size: 0.95rem; }
+  .job-type { font-size: 0.72rem; color: var(--gold); font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; margin-top: 4px; }
+  .job-apply {
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--gold);
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    transition: gap 0.2s;
+  }
+  .job-item:hover .job-apply { gap: 10px; }
+  /* Career form */
+  .career-form { background: var(--dark-3); padding: 40px; border: 1px solid rgba(212,175,53,0.1); }
+  .career-form h3 { font-size: 1.8rem; margin-bottom: 1.5rem; }
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 16px; }
+  .form-field { margin-bottom: 16px; }
+  .form-field label { display: block; font-size: 0.75rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--text-muted); margin-bottom: 8px; }
+  .form-field input, .form-field select, .form-field textarea {
+    width: 100%;
+    background: var(--dark-2);
+    border: 1px solid rgba(212,175,53,0.15);
+    color: var(--light);
+    padding: 12px 16px;
+    font-family: 'Outfit', sans-serif;
+    font-size: 0.9rem;
+    outline: none;
+    transition: border-color 0.2s;
+    appearance: none;
+  }
+  .form-field input:focus, .form-field select:focus, .form-field textarea:focus { border-color: var(--gold); }
+  .form-field textarea { resize: vertical; min-height: 120px; }
+  .file-upload {
+    border: 2px dashed rgba(212,175,53,0.2);
+    padding: 24px;
+    text-align: center;
+    cursor: pointer;
+    transition: border-color 0.3s;
+    margin-bottom: 20px;
+  }
+  .file-upload:hover { border-color: var(--gold); }
+  .file-upload p { font-size: 0.85rem; color: var(--text-muted); margin-top: 8px; }
+  @media (max-width: 900px) { .careers-grid { grid-template-columns: 1fr; gap: 60px; } }
+  @media (max-width: 560px) { .form-row { grid-template-columns: 1fr; } }
+
+  /* ═══════════════════════════════════
+     APPOINTMENT
+  ═══════════════════════════════════ */
+  #appointment {
+    padding: 120px 0;
+    background: var(--dark-3);
+    position: relative;
+  }
+  .appt-grid { display: grid; grid-template-columns: 1fr 1.4fr; gap: 80px; align-items: start; }
+  .appt-info h2 { font-size: clamp(2rem, 4vw, 3rem); margin-top: 12px; margin-bottom: 1.5rem; }
+  .appt-info p { color: var(--text-muted); margin-bottom: 2rem; }
+  .appt-contact { display: flex; flex-direction: column; gap: 16px; }
+  .appt-contact-item { display: flex; align-items: center; gap: 14px; font-size: 0.9rem; }
+  .appt-contact-item .material-symbols-outlined { color: var(--gold); font-size: 20px; }
+  .appt-form { background: var(--dark-2); padding: 48px; border: 1px solid rgba(212,175,53,0.1); }
+  .appt-form h3 { font-size: 1.8rem; margin-bottom: 24px; }
+  .success-msg {
+    display: none;
+    text-align: center;
+    padding: 32px;
+    background: rgba(212,175,53,0.05);
+    border: 1px solid var(--gold);
+  }
+  .success-msg .material-symbols-outlined { font-size: 3rem; color: var(--gold); }
+  .success-msg h4 { font-size: 1.5rem; margin: 12px 0 8px; }
+  .success-msg p { color: var(--text-muted); font-size: 0.9rem; }
+  @media (max-width: 960px) { .appt-grid { grid-template-columns: 1fr; gap: 60px; } }
+  @media (max-width: 560px) { .appt-form { padding: 28px; } .form-row { grid-template-columns: 1fr; } }
+
+  /* ═══════════════════════════════════
+     CONTACT
+  ═══════════════════════════════════ */
+  #contact { padding: 120px 0; background: var(--dark-2); }
+  .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; }
+  .contact-h2 { font-size: clamp(2rem, 4vw, 3rem); margin-top: 12px; margin-bottom: 1.5rem; }
+  .contact-text { color: var(--text-muted); margin-bottom: 2rem; }
+  .contact-info { display: flex; flex-direction: column; gap: 24px; margin-bottom: 2rem; }
+  .contact-info-item { display: flex; align-items: flex-start; gap: 16px; }
+  .contact-icon-wrap {
+    width: 44px; height: 44px;
+    background: var(--gold-dim);
+    border: 1px solid rgba(212,175,53,0.2);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+  .contact-icon-wrap .material-symbols-outlined { color: var(--gold); font-size: 20px; }
+  .contact-info-lbl { font-size: 0.7rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em; color: var(--text-muted); margin-bottom: 4px; }
+  .contact-info-val { font-size: 0.92rem; }
+  .social-links { display: flex; gap: 12px; margin-top: 1.5rem; }
+  .social-link {
+    width: 42px; height: 42px;
+    border: 1px solid rgba(212,175,53,0.2);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.3s;
+  }
+  .social-link:hover { background: var(--gold); border-color: var(--gold); }
+  .social-link:hover .material-symbols-outlined { color: var(--dark); }
+  .social-link .material-symbols-outlined { font-size: 18px; color: var(--text-muted); transition: color 0.3s; }
+  .map-embed {
+    background: var(--dark-3);
+    border: 1px solid rgba(212,175,53,0.1);
+    overflow: hidden;
+    height: 380px;
+    position: relative;
+  }
+  .map-embed iframe { width: 100%; height: 100%; border: none; filter: grayscale(50%) invert(90%) hue-rotate(180deg); }
+  .contact-form-wrap { background: var(--dark-3); padding: 40px; border: 1px solid rgba(212,175,53,0.1); }
+  .contact-form-wrap h3 { font-size: 1.6rem; margin-bottom: 1.5rem; }
+  @media (max-width: 900px) { .contact-grid { grid-template-columns: 1fr; gap: 60px; } }
+
+  /* ═══════════════════════════════════
+     FOOTER
+  ═══════════════════════════════════ */
+  footer {
+    background: var(--dark);
+    border-top: 1px solid rgba(212,175,53,0.08);
+    padding: 80px 0 32px;
+  }
+  .footer-grid { display: grid; grid-template-columns: 1.4fr 1fr 1fr 1fr; gap: 60px; margin-bottom: 60px; }
+  .footer-brand p { color: var(--text-muted); font-size: 0.88rem; margin-top: 16px; line-height: 1.8; }
+  .footer-col h4 { font-family: 'Outfit', sans-serif; font-size: 0.75rem; font-weight: 700; letter-spacing: 0.2em; text-transform: uppercase; color: var(--gold); margin-bottom: 1.5rem; }
+  .footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 12px; }
+  .footer-col ul a { font-size: 0.88rem; color: var(--text-muted); transition: color 0.2s; display: flex; align-items: center; gap: 8px; }
+  .footer-col ul a:hover { color: var(--light); }
+  .footer-col ul a::before { content: ''; width: 0; height: 1px; background: var(--gold); transition: width 0.2s; }
+  .footer-col ul a:hover::before { width: 16px; }
+  .footer-bottom { border-top: 1px solid rgba(212,175,53,0.08); padding-top: 32px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px; }
+  .footer-bottom p { font-size: 0.8rem; color: var(--text-dim); }
+  .footer-legal { display: flex; gap: 24px; }
+  .footer-legal a { font-size: 0.78rem; color: var(--text-dim); transition: color 0.2s; }
+  .footer-legal a:hover { color: var(--gold); }
+  @media (max-width: 900px) { .footer-grid { grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 560px) { .footer-grid { grid-template-columns: 1fr; } }
+
+  /* ═══════════════════════════════════
+     ANIMATIONS & MISC
+  ═══════════════════════════════════ */
+  .fade-up { opacity: 0; transform: translateY(32px); transition: opacity 0.7s ease, transform 0.7s ease; }
+  .fade-up.visible { opacity: 1; transform: none; }
+  .fade-up:nth-child(2) { transition-delay: 0.1s; }
+  .fade-up:nth-child(3) { transition-delay: 0.2s; }
+  .fade-up:nth-child(4) { transition-delay: 0.3s; }
+  .fade-up:nth-child(5) { transition-delay: 0.4s; }
+  .fade-up:nth-child(6) { transition-delay: 0.5s; }
+
+  /* Back to top */
+  #back-top {
+    position: fixed;
+    bottom: 32px;
+    right: 32px;
+    width: 48px;
+    height: 48px;
+    background: var(--gold);
+    color: var(--dark);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    opacity: 0;
+    pointer-events: none;
+    transition: all 0.3s;
+    z-index: 100;
+    border: none;
+  }
+  #back-top.visible { opacity: 1; pointer-events: all; }
+  #back-top:hover { background: var(--gold-light); transform: translateY(-4px); }
+
+  /* Section divider */
+  .divider { width: 100%; height: 1px; background: linear-gradient(to right, transparent, rgba(212,175,53,0.2), transparent); }
+
+  /* Toast notification */
+  #toast {
+    position: fixed;
+    bottom: 32px;
+    left: 50%;
+    transform: translateX(-50%) translateY(20px);
+    background: var(--gold);
+    color: var(--dark);
+    padding: 14px 28px;
+    font-weight: 700;
+    font-size: 0.85rem;
+    letter-spacing: 0.05em;
+    opacity: 0;
+    pointer-events: none;
+    transition: all 0.4s;
+    z-index: 9999;
+    white-space: nowrap;
+  }
+  #toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+  @media (max-width: 768px) {
+    section, #about, #cases, #lawyers, #achievements, #testimonials, #careers, #appointment, #contact { padding: 80px 0; }
+    .scroll-hint { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ═══ NAVBAR ═══ -->
+<nav id="navbar">
+  <div class="container">
+    <div class="nav-inner">
+      <a href="#home" class="nav-logo">
+        <span class="material-symbols-outlined logo-icon">gavel</span>
+        <span class="logo-text">Lexington <span class="gold">&amp; Co.</span></span>
+      </a>
+      <ul class="nav-links">
+        <li><a href="#home" class="active">Home</a></li>
+        <li><a href="#about">About Us</a></li>
+        <li><a href="#achievements">Achievements</a></li>
+        <li><a href="#cases">Cases</a></li>
+        <li><a href="#lawyers">Lawyers</a></li>
+        <li><a href="#careers">Careers</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+      <a href="#appointment" class="btn-gold nav-book">Book Appointment</a>
+      <button id="ham-btn" aria-label="Toggle menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</nav>
+
+<!-- Mobile Menu -->
+<div id="mobile-menu">
+  <a href="#home" onclick="closeMobile()">Home</a>
+  <a href="#about" onclick="closeMobile()">About Us</a>
+  <a href="#achievements" onclick="closeMobile()">Achievements</a>
+  <a href="#cases" onclick="closeMobile()">Cases We Handle</a>
+  <a href="#lawyers" onclick="closeMobile()">Our Lawyers</a>
+  <a href="#careers" onclick="closeMobile()">Careers</a>
+  <a href="#contact" onclick="closeMobile()">Contact Us</a>
+  <a href="#appointment" class="btn-gold mob-book" onclick="closeMobile()" style="text-align:center;padding:16px 32px;margin-top:12px;">Book Appointment</a>
+</div>
+
+<!-- ═══ HERO ═══ -->
+<section id="home">
+  <div class="hero-slides">
+    <div class="hero-slide active" style="background-image:url('https://images.unsplash.com/photo-1589829545856-d10d557cf95f?w=1800&q=80')"></div>
+    <div class="hero-slide" style="background-image:url('https://images.unsplash.com/photo-1453728013993-6d66e9c9123a?w=1800&q=80')"></div>
+    <div class="hero-slide" style="background-image:url('https://images.unsplash.com/photo-1521791136064-7986c2920216?w=1800&q=80')"></div>
+  </div>
+  <div class="hero-overlay"></div>
+  <div class="container">
+    <div class="hero-content">
+      <div class="hero-overline">Established 1974 — New York</div>
+      <h1 class="hero-h1">Justice with<br/><em>Excellence.</em></h1>
+      <p class="hero-sub">Experience the pinnacle of legal representation. For over five decades, we have defended the rights of the world's most discerning clients with uncompromising integrity.</p>
+      <div class="hero-actions">
+        <a href="#appointment" class="btn-gold">Book Appointment</a>
+        <a href="#contact" class="btn-outline">Contact Us</a>
+      </div>
+    </div>
+  </div>
+  <div class="hero-indicators" id="hero-dots"></div>
+  <div class="scroll-hint">Scroll Down</div>
+</section>
+
+<!-- Stat Bar -->
+<div class="stat-bar">
+  <div class="container" style="padding:0">
+    <div class="stat-bar-inner">
+      <div class="stat-item"><span class="stat-num" data-count="50">0</span><div class="stat-lbl">Years of Legacy</div></div>
+      <div class="stat-item"><span class="stat-num" data-count="1200">0</span><div class="stat-lbl">Cases Won</div></div>
+      <div class="stat-item"><span class="stat-num" data-count="98">0</span><div class="stat-lbl">Success Rate %</div></div>
+      <div class="stat-item"><span class="stat-num" data-count="8">0</span><div class="stat-lbl">Expert Lawyers</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ ABOUT ═══ -->
+<section id="about">
+  <div class="container">
+    <div class="about-grid">
+      <div class="about-img-wrap fade-up">
+        <div class="about-img-frame">
+          <img src="https://images.unsplash.com/photo-1575505586569-646b2ca898fc?w=800&q=80" alt="Law firm interior"/>
+        </div>
+        <div class="about-badge">
+          <div class="about-badge-num">50+</div>
+          <div class="about-badge-lbl">Years of Legacy</div>
+        </div>
+      </div>
+      <div class="fade-up">
+        <div class="section-label">About the Firm</div>
+        <h2 class="about-h2">Our Legacy of Uncompromising Integrity</h2>
+        <p class="about-text">Lexington &amp; Co. has stood as a bastion of legal excellence since 1974, providing sophisticated counsel to global enterprises and private individuals alike. Our heritage is built on precision, discretion, and an unwavering commitment to justice.</p>
+        <p class="about-text">From high-stakes corporate litigation to sensitive private disputes, we bring a level of expertise and dedication that is unmatched in the industry.</p>
+        <div class="about-vals">
+          <div class="about-val"><span class="dot"></span> Integrity</div>
+          <div class="about-val"><span class="dot"></span> Excellence</div>
+          <div class="about-val"><span class="dot"></span> Discretion</div>
+          <div class="about-val"><span class="dot"></span> Justice</div>
+        </div>
+        <div style="margin-bottom:1.5rem">
+          <p style="font-size:0.82rem;color:var(--text-muted);font-weight:600;letter-spacing:0.05em;text-transform:uppercase;margin-bottom:4px;">Office Hours</p>
+          <p style="color:var(--light);font-size:0.92rem;">Monday – Friday: 9:00 AM – 7:00 PM</p>
+          <p style="color:var(--text-muted);font-size:0.88rem;">Saturday: 10:00 AM – 3:00 PM</p>
+        </div>
+        <a href="#appointment" class="about-link">Schedule a Consultation <span class="material-symbols-outlined" style="font-size:18px">arrow_forward</span></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ PRACTICE AREAS ═══ -->
+<section id="cases">
+  <div class="container">
+    <div class="cases-head">
+      <div>
+        <div class="section-label">What We Do</div>
+        <h2 class="cases-h2">Areas of Practice</h2>
+      </div>
+      <p style="max-width:360px;color:var(--text-muted);font-size:0.92rem;">Specialized legal solutions tailored to the most complex challenges across criminal, civil, and corporate landscapes.</p>
+    </div>
+    <div class="cases-grid">
+      <div class="case-card fade-up">
+        <span class="case-num">01</span>
+        <span class="material-symbols-outlined case-icon">gavel</span>
+        <h3 class="case-h3">Criminal Law</h3>
+        <p class="case-p">Robust defense strategies for white-collar crimes and complex investigations, ensuring your rights are protected at every stage of the process.</p>
+      </div>
+      <div class="case-card fade-up">
+        <span class="case-num">02</span>
+        <span class="material-symbols-outlined case-icon">balance</span>
+        <h3 class="case-h3">Civil Litigation</h3>
+        <p class="case-p">High-stakes dispute resolution for individuals and families, focusing on property, inheritance, and personal liability with strategic advocacy.</p>
+      </div>
+      <div class="case-card fade-up">
+        <span class="case-num">03</span>
+        <span class="material-symbols-outlined case-icon">apartment</span>
+        <h3 class="case-h3">Corporate Law</h3>
+        <p class="case-p">Strategic advisory for M&A, intellectual property, and international trade compliance for global corporations navigating complex legal landscapes.</p>
+      </div>
+      <div class="case-card fade-up">
+        <span class="case-num">04</span>
+        <span class="material-symbols-outlined case-icon">family_restroom</span>
+        <h3 class="case-h3">Family Law</h3>
+        <p class="case-p">Compassionate guidance through divorce, custody, adoption, and inheritance matters with sensitivity and unwavering professional commitment.</p>
+      </div>
+      <div class="case-card fade-up">
+        <span class="case-num">05</span>
+        <span class="material-symbols-outlined case-icon">home_work</span>
+        <h3 class="case-h3">Property Disputes</h3>
+        <p class="case-p">Comprehensive representation in real estate conflicts, land acquisition disputes, and title challenges for both individuals and institutions.</p>
+      </div>
+      <div class="case-card fade-up">
+        <span class="case-num">06</span>
+        <span class="material-symbols-outlined case-icon">lightbulb</span>
+        <h3 class="case-h3">Intellectual Property</h3>
+        <p class="case-p">Protecting innovation through patents, trademarks, copyrights, and trade secret enforcement in domestic and international jurisdictions.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ LAWYERS ═══ -->
+<section id="lawyers">
+  <div class="container">
+    <div class="lawyers-head">
+      <div class="section-label" style="justify-content:center">Our Team</div>
+      <h2 class="lawyers-h2">Meet the Legal Minds</h2>
+    </div>
+    <div class="lawyers-grid">
+
+      <div class="lawyer-card fade-up">
+        <div class="lawyer-img">
+          <img src="https://images.unsplash.com/photo-1560250097-0b93528c311a?w=600&q=80" alt="Senior Partner"/>
+          <div class="lawyer-overlay">
+            <a href="mailto:chambers@lexington.com" class="lawyer-overlay-email"><span class="material-symbols-outlined" style="font-size:16px">mail</span> chambers@lexington.com</a>
+          </div>
+        </div>
+        <div class="lawyer-info">
+          <div class="lawyer-spec">Senior Partner</div>
+          <h3 class="lawyer-name">William Chambers</h3>
+          <div class="lawyer-qual">LLB (Hons), LLM Harvard · Bar Admitted NY & DC</div>
+          <div class="lawyer-meta">
+            <span><span class="material-symbols-outlined">work</span> 28 yrs exp.</span>
+            <span><span class="material-symbols-outlined">category</span> Corporate</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="lawyer-card fade-up">
+        <div class="lawyer-img">
+          <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=600&q=80" alt="Managing Partner"/>
+          <div class="lawyer-overlay">
+            <a href="mailto:hartwell@lexington.com" class="lawyer-overlay-email"><span class="material-symbols-outlined" style="font-size:16px">mail</span> hartwell@lexington.com</a>
+          </div>
+        </div>
+        <div class="lawyer-info">
+          <div class="lawyer-spec">Managing Partner</div>
+          <h3 class="lawyer-name">Eleanor Hartwell</h3>
+          <div class="lawyer-qual">JD Yale Law, LLM International Law · NY Bar</div>
+          <div class="lawyer-meta">
+            <span><span class="material-symbols-outlined">work</span> 22 yrs exp.</span>
+            <span><span class="material-symbols-outlined">category</span> Criminal</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="lawyer-card fade-up">
+        <div class="lawyer-img">
+          <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=600&q=80" alt="Partner"/>
+          <div class="lawyer-overlay">
+            <a href="mailto:ashford@lexington.com" class="lawyer-overlay-email"><span class="material-symbols-outlined" style="font-size:16px">mail</span> ashford@lexington.com</a>
+          </div>
+        </div>
+        <div class="lawyer-info">
+          <div class="lawyer-spec">Partner</div>
+          <h3 class="lawyer-name">Marcus Ashford</h3>
+          <div class="lawyer-qual">LLB Columbia, LLM Tax Law · NY & CT Bar</div>
+          <div class="lawyer-meta">
+            <span><span class="material-symbols-outlined">work</span> 18 yrs exp.</span>
+            <span><span class="material-symbols-outlined">category</span> Tax & Estate</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="lawyer-card fade-up">
+        <div class="lawyer-img">
+          <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=600&q=80" alt="Associate Partner"/>
+          <div class="lawyer-overlay">
+            <a href="mailto:novak@lexington.com" class="lawyer-overlay-email"><span class="material-symbols-outlined" style="font-size:16px">mail</span> novak@lexington.com</a>
+          </div>
+        </div>
+        <div class="lawyer-info">
+          <div class="lawyer-spec">Associate Partner</div>
+          <h3 class="lawyer-name">Sophia Novak</h3>
+          <div class="lawyer-qual">JD Georgetown, LLM Family Law · NY Bar</div>
+          <div class="lawyer-meta">
+            <span><span class="material-symbols-outlined">work</span> 12 yrs exp.</span>
+            <span><span class="material-symbols-outlined">category</span> Family Law</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="lawyer-card fade-up">
+        <div class="lawyer-img">
+          <img src="https://images.unsplash.com/photo-1556157382-97eda2d62296?w=600&q=80" alt="Senior Associate"/>
+          <div class="lawyer-overlay">
+            <a href="mailto:ibrahim@lexington.com" class="lawyer-overlay-email"><span class="material-symbols-outlined" style="font-size:16px">mail</span> ibrahim@lexington.com</a>
+          </div>
+        </div>
+        <div class="lawyer-info">
+          <div class="lawyer-spec">Senior Associate</div>
+          <h3 class="lawyer-name">Omar Ibrahim</h3>
+          <div class="lawyer-qual">LLB NYU, LLM IP & Tech Law · NY Bar</div>
+          <div class="lawyer-meta">
+            <span><span class="material-symbols-outlined">work</span> 9 yrs exp.</span>
+            <span><span class="material-symbols-outlined">category</span> IP & Cyber</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="lawyer-card fade-up">
+        <div class="lawyer-img">
+          <img src="https://images.unsplash.com/photo-1580489944761-15a19d654956?w=600&q=80" alt="Associate"/>
+          <div class="lawyer-overlay">
+            <a href="mailto:sterling@lexington.com" class="lawyer-overlay-email"><span class="material-symbols-outlined" style="font-size:16px">mail</span> sterling@lexington.com</a>
+          </div>
+        </div>
+        <div class="lawyer-info">
+          <div class="lawyer-spec">Associate</div>
+          <h3 class="lawyer-name">Claire Sterling</h3>
+          <div class="lawyer-qual">JD Stanford, LLM Civil Litigation · NY Bar</div>
+          <div class="lawyer-meta">
+            <span><span class="material-symbols-outlined">work</span> 6 yrs exp.</span>
+            <span><span class="material-symbols-outlined">category</span> Civil</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ═══ ACHIEVEMENTS ═══ -->
+<section id="achievements">
+  <div class="container">
+    <div class="ach-grid">
+      <div class="fade-up">
+        <div class="section-label">Our Track Record</div>
+        <h2 class="ach-h2">Decades of Distinguished Excellence</h2>
+        <p class="ach-text">Our firm has been recognized nationally and internationally for its groundbreaking work in corporate law, criminal defense, and civil rights advocacy.</p>
+        <div class="ach-awards">
+          <div class="ach-award"><span class="material-symbols-outlined">military_tech</span>Best Law Firm — New York Legal Awards 2023</div>
+          <div class="ach-award"><span class="material-symbols-outlined">workspace_premium</span>Top 100 Global Law Firms — Legal 500, 2022</div>
+          <div class="ach-award"><span class="material-symbols-outlined">star</span>Criminal Defense Excellence Award — ABA 2021</div>
+          <div class="ach-award"><span class="material-symbols-outlined">verified</span>Named in Chambers USA — Corporate Law, 2019–2024</div>
+        </div>
+      </div>
+      <div class="ach-stats fade-up">
+        <div class="ach-stat">
+          <span class="ach-stat-num" data-count="1240">0</span>
+          <div class="ach-stat-lbl">Cases Won</div>
+        </div>
+        <div class="ach-stat">
+          <span class="ach-stat-num" data-count="98">0</span>
+          <div class="ach-stat-lbl">Success Rate %</div>
+        </div>
+        <div class="ach-stat">
+          <span class="ach-stat-num" data-count="35">0</span>
+          <div class="ach-stat-lbl">Global Awards</div>
+        </div>
+        <div class="ach-stat">
+          <span class="ach-stat-num" data-count="4200">0</span>
+          <div class="ach-stat-lbl">Happy Clients</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ TESTIMONIALS ═══ -->
+<section id="testimonials">
+  <div class="container">
+    <div class="test-head">
+      <span class="test-quote-icon">"</span>
+      <div class="section-label" style="justify-content:center">Client Voices</div>
+      <h2 class="test-h2">What Our Clients Say</h2>
+    </div>
+    <div class="test-slider">
+      <div class="test-slides" id="test-slides">
+        <div class="test-slide">
+          <p class="test-text">"Lexington &amp; Co. provided more than just legal advice; they provided a strategic partnership that saved our acquisition during its most critical phase. Their attention to detail is truly unrivaled in the industry."</p>
+          <div class="test-author">
+            <div class="test-avatar"><img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=200&q=80" alt=""/></div>
+            <div>
+              <div class="test-name">Julian V. Rothschild</div>
+              <div class="test-role">CEO, Rothschild Global Enterprises</div>
+            </div>
+          </div>
+        </div>
+        <div class="test-slide">
+          <p class="test-text">"When everything seemed impossible, William Chambers and his team stood by us with absolute conviction. The outcome exceeded our expectations, and their professionalism was exemplary throughout."</p>
+          <div class="test-author">
+            <div class="test-avatar"><img src="https://images.unsplash.com/photo-1508214751196-bcfd4ca60f91?w=200&q=80" alt=""/></div>
+            <div>
+              <div class="test-name">Margaret Osei-Bonsu</div>
+              <div class="test-role">Founder, Osei Capital Group</div>
+            </div>
+          </div>
+        </div>
+        <div class="test-slide">
+          <p class="test-text">"Eleanor Hartwell navigated our complex international trademark dispute with precision and poise. I cannot recommend Lexington &amp; Co. highly enough to any business seeking world-class legal counsel."</p>
+          <div class="test-author">
+            <div class="test-avatar"><img src="https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?w=200&q=80" alt=""/></div>
+            <div>
+              <div class="test-name">Pierre Fontaine</div>
+              <div class="test-role">Managing Director, Fontaine Luxury Group</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="test-controls">
+      <button class="test-btn" id="test-prev" aria-label="Previous"><span class="material-symbols-outlined">chevron_left</span></button>
+      <button class="test-btn" id="test-next" aria-label="Next"><span class="material-symbols-outlined">chevron_right</span></button>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ CAREERS ═══ -->
+<section id="careers">
+  <div class="container">
+    <div class="careers-grid">
+      <div>
+        <div class="section-label">Join the Firm</div>
+        <h2 class="careers-h2">Build Your Legal Career with Us</h2>
+        <p class="careers-text">We are always seeking exceptional legal minds who share our commitment to excellence, integrity, and client advocacy. Join a team that defines the standard.</p>
+        <div class="job-list">
+          <div class="job-item">
+            <div><div class="job-title">Senior Associate – Corporate Law</div><div class="job-type">Full-Time · New York</div></div>
+            <a href="#" class="job-apply">Apply <span class="material-symbols-outlined" style="font-size:14px">arrow_forward</span></a>
+          </div>
+          <div class="job-item">
+            <div><div class="job-title">Litigation Associate</div><div class="job-type">Full-Time · New York</div></div>
+            <a href="#" class="job-apply">Apply <span class="material-symbols-outlined" style="font-size:14px">arrow_forward</span></a>
+          </div>
+          <div class="job-item">
+            <div><div class="job-title">Legal Research Intern</div><div class="job-type">Internship · Summer 2025</div></div>
+            <a href="#" class="job-apply">Apply <span class="material-symbols-outlined" style="font-size:14px">arrow_forward</span></a>
+          </div>
+          <div class="job-item">
+            <div><div class="job-title">Paralegal – Family Law</div><div class="job-type">Part-Time · New York</div></div>
+            <a href="#" class="job-apply">Apply <span class="material-symbols-outlined" style="font-size:14px">arrow_forward</span></a>
+          </div>
+        </div>
+      </div>
+      <div class="career-form fade-up">
+        <h3>Apply Now</h3>
+        <div class="form-row">
+          <div class="form-field"><label>First Name</label><input type="text" placeholder="John"/></div>
+          <div class="form-field"><label>Last Name</label><input type="text" placeholder="Doe"/></div>
+        </div>
+        <div class="form-field"><label>Email Address</label><input type="email" placeholder="john@example.com"/></div>
+        <div class="form-field"><label>Phone Number</label><input type="tel" placeholder="+1 (555) 000-0000"/></div>
+        <div class="form-field">
+          <label>Position Applied For</label>
+          <select>
+            <option value="">Select a position</option>
+            <option>Senior Associate – Corporate Law</option>
+            <option>Litigation Associate</option>
+            <option>Legal Research Intern</option>
+            <option>Paralegal – Family Law</option>
+          </select>
+        </div>
+        <div class="form-field"><label>Cover Letter</label><textarea placeholder="Tell us why you want to join Lexington &amp; Co..."></textarea></div>
+        <div class="file-upload" id="resume-upload">
+          <span class="material-symbols-outlined" style="font-size:2rem;color:var(--gold)">upload_file</span>
+          <p>Upload Resume / CV — PDF, DOCX (Max 5MB)</p>
+          <input type="file" id="resume-input" style="display:none" accept=".pdf,.doc,.docx"/>
+        </div>
+        <button class="btn-gold" style="width:100%" onclick="submitCareer()">Submit Application</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ APPOINTMENT ═══ -->
+<section id="appointment">
+  <div class="container">
+    <div class="appt-grid">
+      <div class="fade-up">
+        <div class="section-label">Schedule a Visit</div>
+        <h2 style="font-size:clamp(2rem,4vw,3rem);margin-top:12px;margin-bottom:1.5rem">Book an Appointment</h2>
+        <p style="color:var(--text-muted);margin-bottom:2rem">Take the first step towards resolving your legal matter. Schedule a confidential consultation with one of our expert attorneys at your earliest convenience.</p>
+        <div class="appt-contact">
+          <div class="appt-contact-item"><span class="material-symbols-outlined">location_on</span>500 Park Avenue, 22nd Floor, New York, NY 10022</div>
+          <div class="appt-contact-item"><span class="material-symbols-outlined">call</span>+1 (212) 555-0198</div>
+          <div class="appt-contact-item"><span class="material-symbols-outlined">mail</span>appointments@lexington.com</div>
+          <div class="appt-contact-item"><span class="material-symbols-outlined">schedule</span>Mon–Fri: 9AM–7PM · Sat: 10AM–3PM</div>
+        </div>
+      </div>
+      <div class="appt-form fade-up">
+        <h3>Request Consultation</h3>
+        <div id="appt-form-inner">
+          <div class="form-row">
+            <div class="form-field"><label>Full Name *</label><input type="text" id="appt-name" placeholder="Your full name" required/></div>
+            <div class="form-field"><label>Email *</label><input type="email" id="appt-email" placeholder="your@email.com" required/></div>
+          </div>
+          <div class="form-row">
+            <div class="form-field"><label>Phone *</label><input type="tel" id="appt-phone" placeholder="+1 (555) 000-0000" required/></div>
+            <div class="form-field">
+              <label>Case Type *</label>
+              <select id="appt-case">
+                <option value="">Select case type</option>
+                <option>Criminal Law</option>
+                <option>Civil Litigation</option>
+                <option>Corporate Law</option>
+                <option>Family Law</option>
+                <option>Property Dispute</option>
+                <option>Intellectual Property</option>
+                <option>Tax & Estate</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-field">
+              <label>Preferred Lawyer</label>
+              <select id="appt-lawyer">
+                <option value="">No preference</option>
+                <option>William Chambers</option>
+                <option>Eleanor Hartwell</option>
+                <option>Marcus Ashford</option>
+                <option>Sophia Novak</option>
+                <option>Omar Ibrahim</option>
+                <option>Claire Sterling</option>
+              </select>
+            </div>
+            <div class="form-field"><label>Preferred Date *</label><input type="date" id="appt-date" required/></div>
+          </div>
+          <div class="form-field"><label>Preferred Time</label>
+            <select id="appt-time">
+              <option>9:00 AM</option><option>10:00 AM</option><option>11:00 AM</option>
+              <option>12:00 PM</option><option>2:00 PM</option><option>3:00 PM</option>
+              <option>4:00 PM</option><option>5:00 PM</option>
+            </select>
+          </div>
+          <div class="form-field"><label>Case Description</label><textarea id="appt-msg" placeholder="Briefly describe your legal matter..." style="min-height:100px"></textarea></div>
+          <button class="btn-gold" style="width:100%" onclick="submitAppt()">Confirm Appointment</button>
+        </div>
+        <div class="success-msg" id="appt-success">
+          <span class="material-symbols-outlined">check_circle</span>
+          <h4>Appointment Requested!</h4>
+          <p>Thank you. We will confirm your appointment within 24 hours via email.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ CONTACT ═══ -->
+<section id="contact">
+  <div class="container">
+    <div class="contact-grid">
+      <div class="fade-up">
+        <div class="section-label">Get in Touch</div>
+        <h2 class="contact-h2">Contact the Firm</h2>
+        <p class="contact-text">Have questions about a legal matter? Our team is ready to provide initial guidance and schedule a consultation at your convenience.</p>
+        <div class="contact-info">
+          <div class="contact-info-item">
+            <div class="contact-icon-wrap"><span class="material-symbols-outlined">location_on</span></div>
+            <div>
+              <div class="contact-info-lbl">Address</div>
+              <div class="contact-info-val">500 Park Avenue, 22nd Floor<br/>New York, NY 10022</div>
+            </div>
+          </div>
+          <div class="contact-info-item">
+            <div class="contact-icon-wrap"><span class="material-symbols-outlined">call</span></div>
+            <div>
+              <div class="contact-info-lbl">Phone</div>
+              <div class="contact-info-val">+1 (212) 555-0198</div>
+            </div>
+          </div>
+          <div class="contact-info-item">
+            <div class="contact-icon-wrap"><span class="material-symbols-outlined">mail</span></div>
+            <div>
+              <div class="contact-info-lbl">Email</div>
+              <div class="contact-info-val">info@lexington.com</div>
+            </div>
+          </div>
+        </div>
+        <div class="social-links">
+          <a href="#" class="social-link"><span class="material-symbols-outlined">share</span></a>
+          <a href="#" class="social-link"><span class="material-symbols-outlined">public</span></a>
+          <a href="#" class="social-link"><span class="material-symbols-outlined">account_balance</span></a>
+        </div>
+        <div class="map-embed" style="margin-top:2rem">
+          <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3022.2289!2d-73.9680!3d40.7614!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x89c258f7df7b0bd3%3A0x5e77df2aaa39c8ea!2sPark%20Ave%2C%20New%20York%2C%20NY!5e0!3m2!1sen!2sus!4v1700000000000" allowfullscreen loading="lazy"></iframe>
+        </div>
+      </div>
+      <div class="fade-up">
+        <div class="contact-form-wrap">
+          <h3>Send a Message</h3>
+          <div class="form-field"><label>Full Name</label><input type="text" placeholder="Your full name"/></div>
+          <div class="form-field"><label>Email Address</label><input type="email" placeholder="your@email.com"/></div>
+          <div class="form-field"><label>Subject</label><input type="text" placeholder="How can we help?"/></div>
+          <div class="form-field"><label>Message</label><textarea placeholder="Write your message here..." style="min-height:140px"></textarea></div>
+          <button class="btn-gold" style="width:100%" onclick="submitContact()">Send Message</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ FOOTER ═══ -->
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div style="display:flex;align-items:center;gap:10px;margin-bottom:4px">
+          <span class="material-symbols-outlined" style="color:var(--gold);font-size:28px">gavel</span>
+          <span style="font-family:'Outfit',sans-serif;font-weight:800;font-size:1.1rem;letter-spacing:0.08em;text-transform:uppercase">Lexington <span class="gold">&amp; Co.</span></span>
+        </div>
+        <p>Setting the global standard for legal excellence since 1974. Dedicated to preserving justice through sophisticated counsel.</p>
+        <div class="social-links" style="margin-top:20px">
+          <a href="#" class="social-link"><span class="material-symbols-outlined">share</span></a>
+          <a href="#" class="social-link"><span class="material-symbols-outlined">public</span></a>
+          <a href="#" class="social-link"><span class="material-symbols-outlined">account_balance</span></a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>Quick Links</h4>
+        <ul>
+          <li><a href="#about">Firm Profile</a></li>
+          <li><a href="#achievements">Our Achievements</a></li>
+          <li><a href="#lawyers">Our Team</a></li>
+          <li><a href="#careers">Careers</a></li>
+          <li><a href="#contact">Media Center</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Practice Areas</h4>
+        <ul>
+          <li><a href="#cases">Corporate Law</a></li>
+          <li><a href="#cases">Criminal Defense</a></li>
+          <li><a href="#cases">Family Law</a></li>
+          <li><a href="#cases">Tax &amp; Estate</a></li>
+          <li><a href="#cases">IP Rights</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Contact</h4>
+        <ul>
+          <li><a href="#">500 Park Ave, 22nd Fl<br/>New York, NY 10022</a></li>
+          <li><a href="tel:+12125550198">+1 (212) 555-0198</a></li>
+          <li><a href="mailto:info@lexington.com">info@lexington.com</a></li>
+          <li><a href="#">Mon–Fri: 9AM–7PM</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2024 Lexington &amp; Co. Law Firm. All Rights Reserved.</p>
+      <div class="footer-legal">
+        <a href="#">Privacy Policy</a>
+        <a href="#">Terms of Service</a>
+        <a href="#">Disclaimer</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- Back to Top -->
+<button id="back-top" aria-label="Back to top" onclick="window.scrollTo({top:0,behavior:'smooth'})">
+  <span class="material-symbols-outlined">arrow_upward</span>
+</button>
+
+<!-- Toast -->
+<div id="toast"></div>
+
+<script>
+// ═══ NAVBAR SCROLL ═══
+const navbar = document.getElementById('navbar');
+const sections = document.querySelectorAll('section[id], div[id]');
+const navLinks = document.querySelectorAll('.nav-links a');
+
+window.addEventListener('scroll', () => {
+  if (window.scrollY > 60) navbar.classList.add('scrolled');
+  else navbar.classList.remove('scrolled');
+
+  // Back to top
+  document.getElementById('back-top').classList.toggle('visible', window.scrollY > 500);
+
+  // Active nav link
+  let current = '';
+  document.querySelectorAll('section[id]').forEach(s => {
+    if (window.scrollY >= s.offsetTop - 120) current = s.id;
+  });
+  navLinks.forEach(a => {
+    a.classList.toggle('active', a.getAttribute('href') === '#' + current);
+  });
+});
+
+// ═══ HAMBURGER ═══
+const hamBtn = document.getElementById('ham-btn');
+const mobileMenu = document.getElementById('mobile-menu');
+
+hamBtn.addEventListener('click', () => {
+  const open = hamBtn.classList.toggle('open');
+  mobileMenu.classList.toggle('open', open);
+  document.body.style.overflow = open ? 'hidden' : '';
+});
+
+function closeMobile() {
+  hamBtn.classList.remove('open');
+  mobileMenu.classList.remove('open');
+  document.body.style.overflow = '';
+}
+
+// ═══ HERO CAROUSEL ═══
+const slides = document.querySelectorAll('.hero-slide');
+let current = 0;
+const dotsContainer = document.getElementById('hero-dots');
+
+slides.forEach((_, i) => {
+  const dot = document.createElement('div');
+  dot.className = 'hero-dot' + (i === 0 ? ' active' : '');
+  dot.onclick = () => goSlide(i);
+  dotsContainer.appendChild(dot);
+});
+
+function goSlide(n) {
+  slides[current].classList.remove('active');
+  dotsContainer.children[current].classList.remove('active');
+  current = (n + slides.length) % slides.length;
+  slides[current].classList.add('active');
+  dotsContainer.children[current].classList.add('active');
+}
+
+setInterval(() => goSlide(current + 1), 5000);
+
+// ═══ TESTIMONIAL SLIDER ═══
+const testSlides = document.getElementById('test-slides');
+const testCount = testSlides.children.length;
+let testCur = 0;
+
+function goTest(dir) {
+  testCur = (testCur + dir + testCount) % testCount;
+  testSlides.style.transform = `translateX(-${testCur * 100}%)`;
+}
+
+document.getElementById('test-prev').onclick = () => goTest(-1);
+document.getElementById('test-next').onclick = () => goTest(1);
+setInterval(() => goTest(1), 7000);
+
+// ═══ COUNTER ANIMATION ═══
+function animateCounter(el, target, suffix = '') {
+  const duration = 2000;
+  const step = target / (duration / 16);
+  let val = 0;
+  const timer = setInterval(() => {
+    val = Math.min(val + step, target);
+    el.textContent = Math.floor(val).toLocaleString() + suffix;
+    if (val >= target) clearInterval(timer);
+  }, 16);
+}
+
+const countersAnimated = new Set();
+const counterObserver = new IntersectionObserver(entries => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.querySelectorAll('[data-count]').forEach(el => {
+        if (!countersAnimated.has(el)) {
+          countersAnimated.add(el);
+          animateCounter(el, +el.dataset.count);
+        }
+      });
+    }
+  });
+}, { threshold: 0.3 });
+
+document.querySelectorAll('.stat-bar, #achievements').forEach(el => counterObserver.observe(el));
+
+// ═══ FADE-UP OBSERVER ═══
+const fadeObserver = new IntersectionObserver(entries => {
+  entries.forEach(e => e.isIntersecting && e.target.classList.add('visible'));
+}, { threshold: 0.1 });
+
+document.querySelectorAll('.fade-up').forEach(el => fadeObserver.observe(el));
+
+// ═══ FILE UPLOAD ═══
+document.getElementById('resume-upload').onclick = () => document.getElementById('resume-input').click();
+document.getElementById('resume-input').onchange = function() {
+  if (this.files[0]) {
+    document.querySelector('#resume-upload p').textContent = '✓ ' + this.files[0].name;
+    document.querySelector('#resume-upload p').style.color = 'var(--gold)';
+  }
+};
+
+// ═══ TOAST ═══
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 3500);
+}
+
+// ═══ FORMS ═══
+function submitAppt() {
+  const name = document.getElementById('appt-name').value;
+  const email = document.getElementById('appt-email').value;
+  const phone = document.getElementById('appt-phone').value;
+  const caseType = document.getElementById('appt-case').value;
+  const date = document.getElementById('appt-date').value;
+  if (!name || !email || !phone || !caseType || !date) {
+    showToast('Please fill in all required fields.');
+    return;
+  }
+  document.getElementById('appt-form-inner').style.display = 'none';
+  document.getElementById('appt-success').style.display = 'block';
+}
+
+function submitCareer() {
+  showToast('Application submitted! We will be in touch shortly.');
+}
+
+function submitContact() {
+  showToast('Message sent! We will respond within 24 hours.');
+}
+
+// Set min date for appointment
+const dateInput = document.getElementById('appt-date');
+if (dateInput) {
+  const today = new Date();
+  today.setDate(today.getDate() + 1);
+  dateInput.min = today.toISOString().split('T')[0];
+}
+
+// ═══ SMOOTH CLOSE MOBILE ON RESIZE ═══
+window.addEventListener('resize', () => {
+  if (window.innerWidth > 1100) closeMobile();
+});
+</script>
+</body>
+</html>
